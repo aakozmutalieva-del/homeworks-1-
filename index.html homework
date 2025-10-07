@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f5d7b6" /> <!-- Matches stone-100 background -->
+  <title>Recipe Page - Frontend Mentor</title>
+
+  <!-- Local fonts via @font-face (place files in /fonts/) -->
+  <style>
+    /* ---- Outfit family (many weights) ----
+       Mapping used:
+         Thin        -> 100
+         ExtraLight  -> 200
+         Light       -> 300
+         Regular     -> 400
+         Medium      -> 500
+         SemiBold    -> 600
+         Bold        -> 700
+         ExtraBold   -> 800
+         Black       -> 900
+    ------------------------------------------------ */
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-Thin.woff2') format('woff2');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-ExtraLight.woff2') format('woff2');
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-Light.woff2') format('woff2');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('fonts/Outfit-Black.woff2') format('woff2');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ---- Young Serif (regular only as provided) ---- */
+    @font-face {
+      font-family: 'Young Serif';
+      src: url('fonts/Young-Serif_Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Fallback system stacks */
+    body {
+      font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    h1, h2 {
+      font-family: 'Young Serif', Georgia, 'Times New Roman', serif;
+    }
+  </style>
+
+  <!-- Tailwind CSS CDN with fallback -->
+  <script src="https://cdn.tailwindcss.com" onload="this.onload=null;" onerror="this.onerror=null; this.src='tailwind.css';"></script>
+
+  <style>
+    :root {
+      --white: hsl(0, 0%, 100%);
+      --stone-100: hsl(30, 54%, 90%);
+      --stone-150: hsl(30, 18%, 87%);
+      --stone-600: hsl(30, 10%, 34%);
+      --stone-900: hsl(24, 5%, 18%);
+      --brown-800: hsl(14, 45%, 36%);
+      --rose-800: hsl(332, 51%, 32%);
+      --rose-50: hsl(330, 100%, 98%);
+    }
+
+    body {
+      font-size: 16px;
+      background-color: var(--stone-100);
+      color: var(--stone-600);
+      margin: 0;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1, h2 {
+      color: var(--stone-900);
+      margin: 0;
+    }
+
+    h1 { font-weight: 400; font-size: 1.875rem; margin-bottom: 1rem; } /* text-3xl */
+    h2 { font-weight: 400; font-size: 1.25rem; margin-bottom: 1rem; } /* text-xl */
+
+    main {
+      background-color: var(--white);
+      border-radius: 1rem;
+      overflow: hidden;
+      max-width: 343px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    section { padding: 1.5rem; }
+
+    .prep-time {
+      background-color: var(--rose-50);
+      border-radius: 0.5rem;
+      margin: -1.5rem 1.5rem 1.5rem;
+    }
+    .prep-time h2 { color: var(--rose-800); font-size: 1.25rem; } /* text-xl */
+    .prep-time ul li::marker { color: var(--rose-800); }
+    .prep-time ul li .font-bold { color: var(--rose-800); font-weight: 700; }
+
+    .ingredients h2,
+    .instructions h2,
+    .nutrition h2 { color: var(--brown-800); font-size: 1.5rem; margin-bottom: 1rem; } /* text-2xl */
+
+    .ingredients ul li::marker,
+    .instructions ol li::marker { color: var(--brown-800); }
+
+    .ingredients ul li .font-bold,
+    .instructions ol li .font-bold { color: var(--brown-800); font-weight: 700; }
+
+    .nutrition ul li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--stone-150);
+    }
+    .nutrition ul li:last-child { border-bottom: none; }
+    .nutrition ul li .font-bold { color: var(--brown-800); font-weight: 700; }
+
+    .ingredients, .instructions { border-bottom: 1px solid var(--stone-150); }
+
+    img { 
+      border-top-left-radius: 1rem; 
+      border-top-right-radius: 1rem; 
+      width: 100%; 
+      height: auto; 
+      display: block;
+    }
+
+    p, li { line-height: 1.5; color: var(--stone-600); }
+
+    @media (min-width: 1440px) {
+      main { max-width: 736px; }
+      section { padding: 2.5rem; }
+      .prep-time { margin: -2.5rem 2.5rem 2.5rem; }
+      h1 { font-size: 2.25rem; } /* 36px */
+      h2 { font-size: 1.75rem; } /* 28px */
+    }
+
+    /* Footer styling */
+    footer {
+      text-align: center;
+      margin-top: 2rem; /* mt-8 */
+      font-size: 0.75rem; /* text-xs */
+      color: var(--stone-600);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Hero Image -->
+    <img src="assets/images/image-omelette.jpeg" alt="Omelette">
+
+    <!-- Recipe Header -->
+    <section>
+      <h1 class="mb-4">Simple Omelette Recipe</h1>
+      <p class="mb-6">An easy and quick dish, perfect for any meal. This classic omelette combines beaten eggs cooked to perfection, optionally filled with your choice of cheese, vegetables, or meats.</p>
+    </section>
+
+    <!-- Preparation Time -->
+    <section class="prep-time">
+      <h2 class="mb-4">Preparation time</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><span class="font-bold">Total:</span> Approximately 10 minutes</li>
+        <li><span class="font-bold">Preparation:</span> 5 minutes</li>
+        <li><span class="font-bold">Cooking:</span> 5 minutes</li>
+      </ul>
+    </section>
+
+    <!-- Ingredients -->
+    <section class="ingredients">
+      <h2 class="mb-4">Ingredients</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>2-3 large eggs</li>
+        <li>Salt, to taste</li>
+        <li>Pepper, to taste</li>
+        <li>1 tablespoon of butter or oil</li>
+        <li>Optional fillings: cheese, diced vegetables, cooked meats, herbs</li>
+      </ul>
+    </section>
+
+    <!-- Instructions -->
+    <section class="instructions">
+      <h2 class="mb-4">Instructions</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><span class="font-bold">Beat the eggs:</span> In a bowl, beat the eggs with a pinch of salt and pepper until they are well mixed. You can add a tablespoon of water or milk for a fluffier texture.</li>
+        <li><span class="font-bold">Heat the pan:</span> Place a non-stick frying pan over medium heat and add butter or oil.</li>
+        <li><span class="font-bold">Cook the omelette:</span> Once the butter is melted and bubbling, pour in the eggs. Tilt the pan to ensure the eggs evenly coat the surface.</li>
+        <li><span class="font-bold">Add fillings (optional):</span> When the eggs begin to set at the edges but are still slightly runny in the middle, sprinkle your chosen fillings over one half of the omelette.</li>
+        <li><span class="font-bold">Fold and serve:</span> As the omelette continues to cook, carefully lift one edge and fold it over the fillings. Let it cook for another minute, then slide it onto a plate.</li>
+        <li><span class="font-bold">Enjoy:</span> Serve hot, with additional salt and pepper if needed.</li>
+      </ol>
+    </section>
+
+    <!-- Nutrition -->
+    <section class="nutrition">
+      <h2 class="mb-4">Nutrition</h2>
+      <p class="mb-4">The table below shows nutritional values per serving without the additional fillings.</p>
+      <ul class="space-y-2">
+        <li>Calories <span class="font-bold">277kcal</span></li>
+        <li>Carbs <span class="font-bold">0g</span></li>
+        <li>Protein <span class="font-bold">20g</span></li>
+        <li>Fat <span class="font-bold">22g</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Challenge by Frontend Mentor. Coded by Your Name Here.
+  </footer>
+
+  <!-- Tailwind CSS Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'stone-100': 'hsl(30, 54%, 90%)',
+            'stone-150': 'hsl(30, 18%, 87%)',
+            'stone-600': 'hsl(30, 10%, 34%)',
+            'stone-900': 'hsl(24, 5%, 18%)',
+            'brown-800': 'hsl(14, 45%, 36%)',
+            'rose-800': 'hsl(332, 51%, 32%)',
+            'rose-50': 'hsl(330, 100%, 98%)',
+          },
+        },
+      },
+    }
+  </script>
+  <!-- Updated at 10:24 PM +05, Monday, October 06, 2025 -->
+</body>
+</html>
